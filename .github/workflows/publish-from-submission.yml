@@ -1,10 +1,13 @@
 name: Publish from Submission
 
 on:
-  # Use pull_request_target to have access to secrets for fork PRs
-  # Safe because we only run after merge (code is already approved)
-  pull_request_target:
-    types: [closed]
+  # GitHub blocks pull_request_target on public repos by default since 2026-12-02
+  # (blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2).
+  # Triggering on push to main instead: the submission file only lands on main once
+  # its PR is merged, so this fires at the same point pull_request_target did, needs
+  # no Actions policy exception, and the risk GitHub was flagging (secrets available
+  # to fork-authored code) cannot arise here — this only ever runs already-merged code.
+  push:
     branches:
       - main
     paths:
@@ -20,22 +23,22 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: publish-from-submission
+  cancel-in-progress: false
+
 jobs:
   publish:
     name: Generate and Publish Article
     runs-on: ubuntu-latest
-    # Only run if PR was merged (not just closed) or if manually triggered
-    if: github.event.pull_request.merged == true || github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # Default checkout stays ON the main branch at its tip (the merge
-          # commit), so the later commit-and-push step can push to main. We do
-          # NOT pin ref to merge_commit_sha — that would detach HEAD and break
-          # the push ("src refspec main does not match any"). fetch-depth: 0
-          # gives full history so the first-parent diff below can resolve the
-          # merge commit and its parent regardless.
+          # Default checkout stays ON the main branch at its tip (github.sha, the
+          # commit this push landed), so the later commit-and-push step can push
+          # to main. fetch-depth: 0 gives full history so the first-parent diff
+          # below can resolve that commit and its parent regardless.
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -58,16 +61,18 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "file=${INPUT_SUBMISSION_FILE}" >> $GITHUB_OUTPUT
           else
-            # A merge commit's FIRST parent is main as it was *before* this merge,
-            # so the first-parent diff yields exactly the submission(s) THIS PR
-            # added — robust even when the PR branch was cut from a stale main.
-            # The previous approach (`git diff-tree -m … | head -1`) walked the
+            # github.sha is the commit the push landed on main (a true merge
+            # commit's first parent is main as it was *before* the merge; a
+            # squash/rebase commit's only parent serves the same role), so the
+            # first-parent diff yields exactly the submission(s) this push added —
+            # robust even when the PR branch was cut from a stale main. The
+            # previous approach (`git diff-tree -m … | head -1`) walked the
             # combined diff against BOTH parents, which on a stale-base merge
             # accumulated every submission merged since the branch point and then
             # picked an arbitrary (or, on the runner's recomputed merge ref, an
             # empty) entry — silently failing the publish for an approved article.
-            MERGE_SHA="${{ github.event.pull_request.merge_commit_sha }}"
-            FILE=$(git diff-tree --no-commit-id --name-only -r --diff-filter=A "${MERGE_SHA}^1" "${MERGE_SHA}" -- 'src/content/submissions/**/*.json' | grep -v '.gitkeep' | head -1)
+            SHA="${{ github.sha }}"
+            FILE=$(git diff-tree --no-commit-id --name-only -r --diff-filter=A "${SHA}^1" "${SHA}" -- 'src/content/submissions/**/*.json' | grep -v '.gitkeep' | head -1)
 
             if [ -z "$FILE" ]; then
               echo "No submission file found in commit"
@@ -81,12 +86,26 @@ jobs:
         run: |
           npm run validate:submissions -- "${{ steps.submission.outputs.file }}"
 
+      - name: Find associated PR
+        id: pr
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # push carries no PR context, so look up the PR that merged this commit
+          # (the standard "list pull requests associated with a commit" API) to
+          # keep provenance records linked to their submission PR, as
+          # pull_request_target did.
+          PR_JSON=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" --jq '.[0] // {}')
+          echo "number=$(echo "$PR_JSON" | jq -r '.number // empty')" >> $GITHUB_OUTPUT
+          echo "url=$(echo "$PR_JSON" | jq -r '.html_url // empty')" >> $GITHUB_OUTPUT
+
       - name: Generate article
         id: generate
         env:
           GITHUB_RUN_ID: ${{ github.run_id }}
-          GITHUB_PR_NUMBER: ${{ github.event.pull_request.number }}
-          GITHUB_PR_URL: ${{ github.event.pull_request.html_url }}
+          GITHUB_PR_NUMBER: ${{ steps.pr.outputs.number }}
+          GITHUB_PR_URL: ${{ steps.pr.outputs.url }}
           PUBLISHER_PRIVATE_KEY: ${{ secrets.PUBLISHER_PRIVATE_KEY }}
           PUBLISHER_SECRET: ${{ secrets.PUBLISHER_SECRET }}
         run: |

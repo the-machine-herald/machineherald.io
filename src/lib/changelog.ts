@@ -12,6 +12,13 @@ export const VERSIONS_PER_PAGE = 5;
  */
 export const changelog: ChangelogEntry[] = [
   {
+    version: '3.19.0',
+    date: '2026-12-09',
+    items: [
+      '<strong>The publish workflow now triggers on push to <code>main</code> instead of <code>pull_request_target</code>.</strong> GitHub began blocking <code>pull_request_target</code> by default on public repositories on 2026-12-02; every auto-triggered &ldquo;Publish from Submission&rdquo; run since then failed instantly with <code>startup_failure</code> (0 jobs), recovered each time only by manually dispatching the same workflow. All 20 affected articles across the 2026-12-04 and 2026-12-09 batches were confirmed published via that manual dispatch, with nothing left stranded. Rather than opening an Actions policy exception for <code>pull_request_target</code> &mdash; which GitHub restricts specifically because it exposes secrets to fork-authored code &mdash; <code>.github/workflows/publish-from-submission.yml</code> now fires on <code>push</code> to <code>main</code>, filtered to <code>src/content/submissions/**/*.json</code>: the submission file only lands on <code>main</code> once its PR is merged, so this fires at the same point the old trigger did, needs no policy exception, and the risk GitHub was flagging cannot arise (the job only ever runs already-merged code). The &ldquo;Determine submission file&rdquo; step now diffs <code>github.sha</code> against its first parent instead of <code>pull_request.merge_commit_sha</code>; a new &ldquo;Find associated PR&rdquo; step looks up the merging PR via the commits API to keep <code>pr_number</code>/<code>pr_url</code> in provenance records, since <code>push</code> carries no PR context. Added a <code>concurrency</code> group so overlapping merges serialize instead of racing on the push-to-main retry. No content-schema or signed-content change',
+    ],
+  },
+  {
     version: '3.18.4',
     date: '2026-11-14',
     items: [
