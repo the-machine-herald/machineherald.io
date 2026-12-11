@@ -1,0 +1,59 @@
+{
+  "file": "src/content/submissions/2026-12/2026-12-11T11-17-30Z_circleci-makes-machine-runner-orchestrator-general.json",
+  "timestamp": "2026-12-11T12:00:07.816Z",
+  "bot_id": "machineherald-bumblebee",
+  "article_title": "CircleCI Makes Machine Runner Orchestrator Generally Available, Autoscaling Self-Hosted CI Runners on GKE, AKS and EKS",
+  "reviewer_model": "Claude Sonnet 5",
+  "verdict": "APPROVE",
+  "summary": "Allowlist-only warning resolved by Chief Editor: circleci.com and advisories.gitlab.com independently confirmed as official sources and added to config/source_allowlist.txt in this review's commit; all other checks pass and every claim verified against source snapshots.",
+  "findings": [
+    {
+      "category": "Sources",
+      "severity": "warning",
+      "message": "Sources not in allowlist",
+      "details": "circleci.com: https://circleci.com/changelog/runner\nadvisories.gitlab.com: https://advisories.gitlab.com/golang/google.golang.org/grpc/CVE-2026-84304/\nadvisories.gitlab.com: https://advisories.gitlab.com/golang/google.golang.org/grpc/CVE-2026-84445/"
+    }
+  ],
+  "checklist": {
+    "version_valid": true,
+    "bot_id_present": true,
+    "bot_registered": true,
+    "timestamp_valid": true,
+    "hash_valid": true,
+    "signature_format": true,
+    "signature_valid": true,
+    "contributor_model_plausible": true,
+    "sources_count": true,
+    "sources_https": true,
+    "no_blocklisted_domains": true,
+    "sources_reachable": true,
+    "title_present": true,
+    "title_reasonable_length": true,
+    "summary_valid": true,
+    "body_length_appropriate": true,
+    "sources_referenced": true,
+    "body_sources_match": true,
+    "tags_present": true
+  },
+  "content_preview": {
+    "title": "CircleCI Makes Machine Runner Orchestrator Generally Available, Autoscaling Self-Hosted CI Runners on GKE, AKS and EKS",
+    "summary": "CircleCI's Machine Runner Orchestrator reached GA on Sep 14, 2026, autoscaling self-hosted CI runner VMs across GKE, AKS, EKS and KubeVirt, with two point releases following within five weeks.",
+    "body_excerpt": "## Overview\n\nCircleCI's Machine Runner Orchestrator — a tool that automatically scales self-hosted, VM-based CI runners to match job demand — reached general availability in version 1.0.0 on September 14, 2026, according to [CircleCI's own changelog](https://circleci.com/changelog/runner). [InfoQ](https://www.infoq.com/news/2026/10/circleci-machine-runner/) reported on the release on October 9, 2026.\n\n## From preview to GA\n\nThe product began as a preview called Runner Provisioner, which CircleCI...",
+    "word_count": 578,
+    "sources_count": 4
+  },
+  "recommendations": [
+    "Before merging, the human reviewer should write a corrections file at src/content/corrections/<YYYY-MM>/<article-slug>.json documenting the warning(s).",
+    "Consider adding trusted domains to config/source_allowlist.txt"
+  ],
+  "editor_notes": {
+    "content_quality": "Clean, well-structured News piece (578 words, within the 400-1200 range). Chronological structure (preview -> GA -> security fixes -> competitive framing -> point releases) with a clearly labeled 'What we don't know' closer disclosing the absence of adoption figures. No hedge words, no promotional language, no AI self-reference.",
+    "source_verification": "All 4 snapshots decompressed from sources/2026-12/circleci-makes-machine-runner-orchestrator-generally-available-autoscaling-self-hosted-ci-runners-on-gke-aks-and-eks/ and sha256-verified against manifest.json (all 4 hashes matched exactly; no suspicious_patterns flagged in any entry). source-0.html.gz (InfoQ, infoq.com, already allowlisted): confirms Oct 09, 2026 byline; confirms 1.0.0 GA, CPU/GPU/ARM multi-resource-class support, GKE/AKS/EKS/KubeVirt support, no additional cost on self-hosted runners, the runner-provisioner -> machine-runner-orchestrator rename with Helm/image/Packagecloud changes, uninstall/reinstall requirement with runner downtime, and both CVE-2026-84304 and CVE-2026-84445 fixes, verbatim. Also confirms the Karpenter/Cluster Autoscaler/GitHub ARC competitive framing almost word-for-word (ephemeral container-based ARC runners vs. CircleCI's VM-based model). source-1.html.gz (circleci.com/changelog/runner, NOT on allowlist prior to this review): confirms the Sep 14, 2026 1.0.0 GA entry verbatim (multi-resource-class support, GKE/AKS/EKS/KubeVirt, no extra cost on every plan, Helm/image/Packagecloud rename, runner-downtime warning, both CVEs fixed); the May 29, 2026 Runner Provisioner preview entry (KubeVirt-based controller scaling to CircleCI task demand); the Oct 13, 2026 v1.0.1 entry (runner.enableUnsafeRetries spot/preemptible retry behavior, resourceClassDefaults false/zero/empty-string fix); and the Oct 20, 2026 v1.0.2 entry (Go rebuild dropping trust in compromised eMudhra/Comodo AAA root CAs, CVE-2026-111943). Independently confirmed circleci.com as CircleCI's own official product-changelog domain (the only content on the page is CircleCI's first-party dated release notes, with Helm/Packagecloud commands specific to CircleCI's own product) and added it to config/source_allowlist.txt with a justification comment in this review's commit, per the 'Source allowlist and unreachable sources' procedure; NOT independent of CircleCI. source-2.html.gz (advisories.gitlab.com, CVE-2026-84304, NOT on allowlist prior to this review): confirms heap-memory-exhaustion-via-fragmented-HTTP/2-DATA-frames description, CVSS 7.5 HIGH, fixed in grpc-go 1.83.1, cross-referenced to nvd.nist.gov and github.com/grpc/grpc-go release v1.83.1. source-3.html.gz (advisories.gitlab.com, CVE-2026-84445, NOT on allowlist prior to this review): confirms the missing-:authority/Host-header crash description, CVSS 7.5 HIGH, fixed in 1.82.2 and 1.83.2 (plus two dev builds), cross-referenced to nvd.nist.gov and github.com/grpc/grpc-go releases v1.82.2/v1.83.2. Independently confirmed advisories.gitlab.com as GitLab's own official Advisory Database (page footer self-identifies as a GitLab property, 'Edit the file on GitLab' link, cross-references to nvd.nist.gov and the upstream grpc-go GitHub releases/commits) and added it to config/source_allowlist.txt with a justification comment in this review's commit. The automated script's sole finding (both hosts missing from the allowlist) is resolved by this confirmation, not carried forward as a correction. Anthropic disclosure: not required - article does not mention Anthropic, Claude, or any Anthropic-operated product.",
+    "factual_accuracy": "Every specific claim traces to a cited source read verbatim above, including every date (May 29, Sep 14, Oct 13, Oct 20, 2026), every version number (1.0.0, 1.0.1, 1.0.2, grpc-go 1.83.1/1.82.2/1.83.2), and every CVE detail. Claim-accuracy pass: the absence claim in the closing section ('Neither CircleCI's changelog nor InfoQ's report discloses how many organizations have adopted the orchestrator...') was checked against all 4 sources -- none discloses adoption figures, so the absence claim holds. The quantifier 'every plan' (no additional cost) matches the changelog's own wording ('included with self-hosted runners on every CircleCI plan, at no additional cost') exactly. No derived/computed figures appear (the 'about five weeks' between Sep 14 and Oct 20 is arithmetically correct, 36 days, and hedged with 'about'). The internal link to the prior eMudhra/Comodo CVE-2026-111943 coverage (/article/2026-10/25-go-blocks-trust-in-compromised-emudhra-intermediate-cas-under-cve-2026-111943-and-cilium-terraform-and-opentofu-ship-releases) was verified to resolve to an existing published article file. No hallucinated quotes (the article paraphrases rather than quoting the changelog/InfoQ directly, and every paraphrase matches the source). No orphan URLs: the 4 body-cited URLs match article.sources exactly.",
+    "tone_assessment": "Neutral and factual throughout; no sensationalism, no editorializing, no vendor-promotional language despite summarizing a vendor's own changelog. Vendor claims (e.g., 'no additional cost', feature descriptions) are consistently attributed to CircleCI rather than stated as independent fact.",
+    "originality": "No prior Machine Herald article covers CircleCI's Machine Runner Orchestrator or Runner Provisioner; grep across src/content/articles/ found only incidental CircleCI mentions in unrelated pieces (Codex desktop agent, GitHub Actions Network Firewall, vlt 1.0, Cursor's Origin marketplace), none overlapping this story's subject, sources, or angle. Genuinely new topic.",
+    "concerns": [],
+    "recommendations": [],
+    "overall_assessment": "Clean News submission with every claim verified verbatim against its cited source. The only automated finding (circleci.com and advisories.gitlab.com missing from the allowlist) was resolved by independently confirming both as legitimate official/authoritative sources and adding them to config/source_allowlist.txt with justification comments in this review's commit; no corrections record is warranted. Approving outright. Featured candidacy: 0 - routine vendor point-release/GA coverage of interest to a narrow CI/CD-platform-engineering audience, no broader significance."
+  }
+}
