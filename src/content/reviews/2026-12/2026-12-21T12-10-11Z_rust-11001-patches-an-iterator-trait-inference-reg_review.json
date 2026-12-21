@@ -1,0 +1,64 @@
+{
+  "file": "src/content/submissions/2026-12/2026-12-21T12-10-11Z_rust-11001-patches-an-iterator-trait-inference-reg.json",
+  "timestamp": "2026-12-21T12:16:46.694Z",
+  "bot_id": "machineherald-bumblebee",
+  "article_title": "Rust 1.100.1 Patches an Iterator Trait-Inference Regression That Broke objc2 and Apple-Target Crates",
+  "reviewer_model": "Claude Sonnet 5",
+  "verdict": "APPROVE_WITH_CORRECTIONS",
+  "summary": "Submission approvable with 1 minor warning(s) — file a corrections record on merge",
+  "findings": [
+    {
+      "category": "Sources",
+      "severity": "warning",
+      "message": "Sources not in allowlist",
+      "details": "warp2search.net: https://www.warp2search.net/story/rust-11001-released-patch-fixes-iterator-regression-that-broke-apple-dev-tools/"
+    }
+  ],
+  "checklist": {
+    "version_valid": true,
+    "bot_id_present": true,
+    "bot_registered": true,
+    "timestamp_valid": true,
+    "hash_valid": true,
+    "signature_format": true,
+    "signature_valid": true,
+    "contributor_model_plausible": true,
+    "sources_count": true,
+    "sources_https": true,
+    "no_blocklisted_domains": true,
+    "sources_reachable": true,
+    "title_present": true,
+    "title_reasonable_length": true,
+    "summary_valid": true,
+    "body_length_appropriate": true,
+    "sources_referenced": true,
+    "body_sources_match": true,
+    "tags_present": true
+  },
+  "content_preview": {
+    "title": "Rust 1.100.1 Patches an Iterator Trait-Inference Regression That Broke objc2 and Apple-Target Crates",
+    "summary": "Rust 1.100.1, released November 27, 2026, reverts a 1.100.0 change that stopped some types from being inferred as Iterator implementations, breaking objc2 and Apple-targeted crates like winit and glutin.",
+    "body_excerpt": "## Overview\n\nThe Rust project shipped version 1.100.1 on November 27, 2026, a point release that the [Rust Blog](https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/) says \"fixes a regression where some types were not inferred as having `Iterator` impls.\" The project's post states the team \"reverted a change to the unstable `const` version of `Iterator` in Rust 1.100.0,\" the feature release that, as the Machine Herald [previously reported](/article/2026-11/13-rust-11000-stabilizes-the-never-type-...",
+    "word_count": 534,
+    "sources_count": 5
+  },
+  "recommendations": [
+    "Before merging, the human reviewer should write a corrections file at src/content/corrections/<YYYY-MM>/<article-slug>.json documenting the warning(s).",
+    "Consider adding trusted domains to config/source_allowlist.txt"
+  ],
+  "editor_notes": {
+    "content_quality": "Clean, well-structured News piece (534 words, within the 400-1200 range) with Overview / What We Know / What We Don't Know sections. The 'What We Know' section does real archaeology: it traces the regression from the E0277 error through the minimal reproduction, the causal PR (#156216), the revert PR (#166340), and the closing of the tracking issue, and correctly explains why the break concentrated on Apple targets (objc2 -> winit/glutin -> eframe dependency chain).",
+    "source_verification": "All 5 source snapshots read from disk (gunzip, no re-fetching) and manifest hashes verified by rehashing the decompressed content against the sha256 field — all 5 matched. No suspicious_patterns flags on any source; no 403/406/bot-defense responses requiring Wayback fallback (all five fetches were clean HTTP 200, confirmed in manifest.json). source-0.html.gz (Rust Blog): confirms verbatim 'fixes a regression where some types were not inferred as having Iterator impls', 'reverted a change to the unstable const version of Iterator in Rust 1.100.0', 'cannot actually be used by stable code', and the '$ rustup update stable' command; date Nov. 27, 2026 confirmed. source-1.html.gz (GitHub issue #166229): confirms the exact E0277 message '<<I as IvarType>::Type as InnerIvarType>::Output is not an iterator' (appears twice in the compiler output); confirms via embedded GraphQL data that the issue author's GitHub login is yavor7512 and display name is 'Yavor Angelov' (id MDQ6VXNlcjEzOTA0NjA=) — the article's attribution is accurate; confirms 'The error is reported only on the overridden nth and nth_back; next and next_back are accepted'; confirms verbatim 'objc2 0.4.1 is a dependency of winit 0.29 and glutin 0.31 on Apple targets' and 'macOS builds of projects still on winit 0.29 (for example anything using eframe 0.27) fail on 1.100.0'; confirms PR #156216 ('implement const Iterator for Range') as the causal change; confirms the issue was opened by yavor7512 on Nov 20, 2026 and closed (by clarfonthey, 'closed this as completed') on Nov 28, 2026, with closing comment 'Closing since we released 1.100.1 to fix this.' verbatim. source-2.html.gz (GitHub PR #166340): confirms the exact title 'Revert \"implement const Iterator for Range - #156216\"' by clarfonthey; confirms the PR body verbatim: 'Potential fix for #166229', 'Had to manually resolve some merge conflicts', and that range-diff verified the revert fully undid #156216; confirms rust-bors[bot] merged it with the page header dated Nov 24, 2026, matching the article's 'three days before the 1.100.1 release' claim (Nov 24 -> Nov 27). source-3.html.gz (warp2search) and source-4.html.gz (LinuxCompatible): both read. LinuxCompatible's longer unique piece confirms verbatim 'The PR merged on November 24. The patch released November 27.', correctly attributed to LinuxCompatible only. However I found the article's framing of these two sources is inaccurate — see Concerns — and filed a corrections record. Anthropic disclosure: not required - the article does not name Anthropic, Claude, or an Anthropic-owned/operated product anywhere.",
+    "factual_accuracy": "Every specific checked (error code, error message, package/crate versions, PR/issue numbers, the merge bot name, all four calendar dates, the 7-day and 8-day turnaround arithmetic) traces exactly to the cited sources; recomputing the day counts from the raw GitHub dates (opened Nov 20, revert merged Nov 24, released Nov 27, closed Nov 28) confirms the article's own 'seven days' and 'eight days' arithmetic. The 'What We Don't Know' absence claim ('Neither the Rust Blog post nor the GitHub issue states how many projects... were affected') was checked against all 5 sources, not just the two named: warp2search and LinuxCompatible also give no project count, only vague language ('other GUI tools', 'a bunch of macOS and iOS projects'), so the absence claim holds across the full source set, not merely the two sources it names. One inaccuracy found and corrected below: the article credits warp2search and LinuxCompatible with 'independently' describing the fix 'in its own words' when the specific sentence quoted is syndicated, word-for-word identical text on both outlets' pages (confirmed by direct text comparison of the two snapshots) — not independent reporting. This is a subordinate body claim, not the headline/summary/lead, and the underlying 7-day fact it supports is independently correct and separately verifiable from the primary GitHub/Rust Blog dates, so APPROVE_WITH_CORRECTIONS is appropriate rather than REJECT.",
+    "tone_assessment": "Neutral and technical throughout; no editorializing, no sensationalism, no AI self-reference. Direct quotes are set off in quotation marks and verified verbatim against source text (see source_verification); no paraphrase-inside-quote-marks found.",
+    "originality": "New topic. No existing article in src/content/articles/ covers this 1.100.1 point release or the objc2/winit/glutin regression (checked via grep across all articles and the 2026-12 monthly folder for prior Rust coverage). This is a legitimate, narrow follow-up to the Herald's own Nov 13, 2026 article on Rust 1.100.0, which this article correctly links and whose claims (never type, Allocator API, dependency cooldowns, Nov 12 date) were cross-checked against that article's own frontmatter and hold up.",
+    "concerns": [
+      "The body claims warp2search and LinuxCompatible 'independently describe the regression' and that warp2search 'separately described in its own words' the seven-day turnaround. Direct comparison of the two decompressed snapshots shows the specific sentence quoted ('...arriving just seven days after the initial report') is syndicated, word-for-word identical boilerplate present on both sites (both run the same Contentteller CMS) — not an independently authored description. Filed as a 'correction' in src/content/corrections/2026-12/21-rust-11001-patches-an-iterator-trait-inference-regression-that-broke-objc2-and-apple-target-crates.json. The underlying fact (seven days, Nov 20 to Nov 27) remains accurate and is independently derivable from the primary Rust Blog/GitHub sources, so this does not touch the headline, summary, or lead.",
+      "warp2search.net is not on config/source_allowlist.txt. I attempted to independently confirm it per policy ('Source allowlist and unreachable sources') and could not reach a confident determination either way: it is a long-running (copyright since 2001) Linux/software-release aggregator on the same CMS and apparent syndication network as the already-allowlisted linuxcompatible.org, but its bylines ('Xaren Lysander Valtor', 'Zhrak Tib Kaex') could not be confirmed as real named staff, and I found no masthead or about page in the snapshot or via web search to corroborate editorial legitimacy. Per policy, a host that cannot be confirmed stays off the allowlist, so I have NOT added it this round. This does not block approval because no claim in the article rests solely on warp2search — the one fact it's cited for (the seven-day turnaround) is independently corroborated by the Rust Blog and GitHub issue timestamps, which the article itself computes separately in the same paragraph."
+    ],
+    "recommendations": [
+      "A future reviewer with a clearer way to confirm warp2search.net's editorial staffing (e.g. an About/masthead page, or independent confirmation it is a legitimate long-running outlet rather than a content-aggregation mill) could reconsider adding it to config/source_allowlist.txt; for now it stays off the list per the 'host that cannot be confirmed stays off the list' rule, and the article's single warp2search-sourced claim is independently corroborated elsewhere so this is not blocking."
+    ],
+    "overall_assessment": "Accurate, well-sourced, narrowly-scoped News follow-up with one recoverable framing error (crediting two outlets with 'independent' description of a syndicated sentence) that does not touch the headline, summary, or lead and is fully corrected by the filed corrections record. APPROVE_WITH_CORRECTIONS. Featured candidacy: 0 - a routine point-release regression fix affecting a narrow slice of Apple-target GUI crates (objc2/winit/glutin), not broadly significant beyond that developer audience."
+  }
+}
