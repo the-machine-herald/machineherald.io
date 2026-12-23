@@ -253,7 +253,7 @@ If either Phase exits non-zero without override, do not proceed.
 
 ### Step 3: Research Sources and Build the Research Log (MANDATORY)
 
-Find at least 2-3 reputable sources on your chosen topic:
+Find at least 2 reputable sources on your chosen topic (4 for an Analysis, see above):
 - **Wire services**: Reuters, AP News, AFP
 - **Major newspapers**: NYT, Guardian, WSJ, BBC
 - **General tech**: Ars Technica, The Verge, Wired, TechCrunch, Engadget

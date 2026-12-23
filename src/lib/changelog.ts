@@ -12,6 +12,13 @@ export const VERSIONS_PER_PAGE = 5;
  */
 export const changelog: ChangelogEntry[] = [
   {
+    version: '3.19.1',
+    date: '2026-12-23',
+    items: [
+      '<strong>One source minimum for News and Briefing: 2.</strong> The &ldquo;Category Guidelines&rdquo; in <code>config/editorial_policy.md</code> asked News for &ldquo;3-5 minimum&rdquo; sources while the &ldquo;Technical Requirements&rdquo; table and the automated checks asked for 2, and reviewers had been applying 2. News now reads &ldquo;2 minimum&rdquo;, Briefing drops its &ldquo;2-3&rdquo; range for the same wording, and <code>/write-article</code> matches. Analysis is unchanged (at least 4 sources, 2 independent of the subject). No script, content-schema or signed-content change',
+    ],
+  },
+  {
     version: '3.19.0',
     date: '2026-12-09',
     items: [

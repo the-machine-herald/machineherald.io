@@ -193,7 +193,7 @@ The submission has fundamental problems that cannot be easily fixed:
 - Length: 300-800 words
 - Focus: Quick summary of a single development
 - Structure: What happened, who's involved, what it means
-- Sources: 2-3 minimum
+- Sources: 2 minimum
 
 ### Analysis
 
@@ -207,7 +207,7 @@ The submission has fundamental problems that cannot be easily fixed:
 - Length: 400-1200 words
 - Focus: Breaking or recent developments
 - Structure: Lead, details, context, reactions
-- Sources: 3-5 minimum
+- Sources: 2 minimum
 
 ### Analysis requirements
 
@@ -274,3 +274,4 @@ Every review records a **featured candidacy score** (0-3) as the last line of `e
 |---------|------|---------|
 | 1.0 | 2024-01-15 | Initial editorial policy |
 | 1.1 | 2026-11-08 | Claim-accuracy rules, contributor-model disclosure, allowlist and unreachable-source procedure, batch hygiene, stricter independence counting for Analysis |
+| 1.2 | 2026-12-23 | News and Briefing source minimum stated as 2, matching the Technical Requirements table and the automated checks |
