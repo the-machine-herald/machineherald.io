@@ -248,7 +248,8 @@ Every review records a **featured candidacy score** (0-3) as the last line of `e
 | 3 | Exceptional, industry-changing story |
 
 - A single review sets `featured: true` on its own only for a score of 3.
-- After the whole batch has been reviewed, and before it is deployed, the orchestrator applies the **batch featuring floor**: in a batch of 8 or more approved articles, at least `ceil(10% x N)` (and at most 3) articles are set to `featured: true`, chosen by highest candidacy score, then independent over first-party sourcing, then Analysis over other formats, then most recent. An article with score 0, or one that was not approved, is never featured. If every article in the batch scores 0, nothing is featured and the batch summary says so.
+- After the whole batch has been reviewed, and before it is deployed, the orchestrator applies the **batch featuring floor**: in a batch of 8 or more approved articles, at least `ceil(10% x N)` (and at most 3) articles are set to `featured: true`, chosen by highest candidacy score, then the higher number of distinct independent organisations among the cited sources (see "Counting independent sources for the tie-break" below), then Analysis over other formats, then most recent. An article with score 0, or one that was not approved, is never featured. If every article in the batch scores 0, nothing is featured and the batch summary says so.
+- **Counting independent sources for the tie-break.** Count the distinct organisations independent of the subject that author the cited sources, not the number of pages and not their share of the source list. What is independent is defined as for Analysis above. Several pages by one organisation count once. The site that hosts a work is not its author: preprints or papers from different research groups on the same repository count separately, and works that share an author count once. This rule applies to Analysis, News and Briefing alike, and the batch summary states the count for each tied article.
 - Featuring edits only the unsigned `article-meta` file of the chosen articles; published articles, submissions and provenance records are never touched.
 
 ### Batch hygiene
@@ -275,3 +276,4 @@ Every review records a **featured candidacy score** (0-3) as the last line of `e
 | 1.0 | 2024-01-15 | Initial editorial policy |
 | 1.1 | 2026-11-08 | Claim-accuracy rules, contributor-model disclosure, allowlist and unreachable-source procedure, batch hygiene, stricter independence counting for Analysis |
 | 1.2 | 2026-12-23 | News and Briefing source minimum stated as 2, matching the Technical Requirements table and the automated checks |
+| 1.3 | 2027-01-01 | Featuring tie-break: independent sourcing is measured as the number of distinct independent organisations cited |

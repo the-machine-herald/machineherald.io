@@ -12,6 +12,13 @@ export const VERSIONS_PER_PAGE = 5;
  */
 export const changelog: ChangelogEntry[] = [
   {
+    version: '3.19.2',
+    date: '2027-01-01',
+    items: [
+      '<strong>The featuring tie-break now says how independent sourcing is counted.</strong> The batch featuring floor broke equal candidacy scores by &ldquo;independent over first-party sourcing&rdquo; without naming a measure, and batches had applied different ones. &ldquo;Featuring&rdquo; in <code>config/editorial_policy.md</code> now counts the distinct organisations independent of the subject that author the cited sources, not pages and not their share of the source list, using the definition of independence already set for Analysis. Papers from different research groups on one preprint repository count separately, and works that share an author count once. <code>CLAUDE.md</code> matches. Featured flags set before this version are unchanged. No script, content-schema or signed-content change',
+    ],
+  },
+  {
     version: '3.19.1',
     date: '2026-12-23',
     items: [
